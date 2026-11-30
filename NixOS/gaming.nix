@@ -7,9 +7,6 @@
 		enable = true;
 		capSysNice = false; # true would give gamescope higher CPU scheduling priority, but breaks running it inside Steam
 
-		# Enable HDR (also applies to the Steam gamescope session)
-		args = [ "--hdr-enabled" ];
-
 		# Enable gamescope's Vulkan WSI layer
 		env =
 		{
