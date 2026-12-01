@@ -8,9 +8,7 @@
 	imports =
 	[ # Include the results of the hardware scan.
 		./hardware-configuration.nix
-		# Include script for declarative flatpak management
-		# ./flatpak.nix
-		# ./gnome.nix
+		# Only import one of gnome.nix or plasma.nix; each enables its own display manager.
 		./nvidia-hybrid.nix
 		./plasma.nix
 		./gaming.nix
@@ -18,7 +16,20 @@
 
 	# Bootloader.
 	boot.loader.systemd-boot.enable = true;
+	boot.loader.systemd-boot.configurationLimit = 10; # Keep /boot from filling up with old generations
 	boot.loader.efi.canTouchEfiVariables = true;
+
+	# Clean up old generations and deduplicate the Nix store.
+	nix.gc =
+	{
+		automatic = true;
+		dates = "weekly";
+		options = "--delete-older-than 14d";
+	};
+	nix.settings.auto-optimise-store = true;
+
+	# Compressed swap in RAM.
+	zramSwap.enable = true;
 
 	networking.hostName = "asb-nixos"; # Define your hostname.
 	# networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -36,19 +47,6 @@
 	# Select internationalisation properties.
 	i18n.defaultLocale = "en_US.UTF-8";
 
-	i18n.extraLocaleSettings =
-	{
-		LC_ADDRESS = "en_US.UTF-8";
-		LC_IDENTIFICATION = "en_US.UTF-8";
-		LC_MEASUREMENT = "en_US.UTF-8";
-		LC_MONETARY = "en_US.UTF-8";
-		LC_NAME = "en_US.UTF-8";
-		LC_NUMERIC = "en_US.UTF-8";
-		LC_PAPER = "en_US.UTF-8";
-		LC_TELEPHONE = "en_US.UTF-8";
-		LC_TIME = "en_US.UTF-8";
-	};
-
 	# Enable the X11 windowing system.
 	services.xserver.enable = true;
 
@@ -64,6 +62,9 @@
 
 	# Enable CUPS to print documents.
 	services.printing.enable = true;
+
+	# Firmware updates via `fwupdmgr`.
+	services.fwupd.enable = true;
 
 	# Enable sound with pipewire.
 	services.pulseaudio.enable = false;
@@ -93,9 +94,8 @@
 	{
 		isNormalUser = true;
 		description = "austinsbrown";
-		extraGroups = [ "networkmanager" "wheel" "podman"];
+		extraGroups = [ "networkmanager" "wheel" ];
 		shell = pkgs.fish;
-		packages = with pkgs; [];
 	};
 
 	# Allow unfree packages
@@ -137,15 +137,11 @@
 		powerOnBoot = true;     # Powers up the default Bluetooth controller on boot
 	};
 
-	virtualisation =
+	virtualisation.podman =
 	{
-		containers.enable = true;
-		podman =
-		{
-			enable = true;
-			dockerCompat = true;
-			defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
-		};
+		enable = true;
+		dockerCompat = true;
+		defaultNetwork.settings.dns_enabled = true; # Required for containers under podman-compose to be able to talk to each other.
 	};
 
 	# Enable the OpenSSH daemon.
