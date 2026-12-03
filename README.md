@@ -12,7 +12,7 @@ My personal Linux configs, grouped by the environment they're for.
 
 ## NixOS
 
-`configuration.nix` is the entry point. It imports one module per concern:
+`flake.nix` is the entry point. It pins nixpkgs (the exact commit is recorded in `flake.lock`) and builds `configuration.nix`, which imports one module per concern:
 
 - `gnome.nix`: GNOME without the core app suite, plus shell extensions
 - `plasma.nix`: Plasma 6 and konsave
@@ -20,11 +20,20 @@ My personal Linux configs, grouped by the environment they're for.
 - `gaming.nix`: Steam with a gamescope session, gamemode and MangoHud
 - `flatpak.nix`: declarative Flatpak management (disabled by default)
 
-`hardware-configuration.nix` isn't in the repo. Use the one NixOS generates for your machine.
+`hardware-configuration.nix` is specific to my machine. On a different machine, replace it with the one NixOS generated in `/etc/nixos/`. Flakes only see files tracked by git, so `git add` any new files before rebuilding.
+
+The first time, flakes aren't enabled yet, so turn them on for these two commands:
 
 ```bash
-sudo cp NixOS/*.nix /etc/nixos/
-sudo nixos-rebuild switch
+nix --extra-experimental-features 'nix-command flakes' flake lock ./NixOS   # creates flake.lock; commit it
+sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild switch --flake ./NixOS#asb-nixos
+```
+
+After that:
+
+```bash
+sudo nixos-rebuild switch --flake ./NixOS   # rebuild with the pinned nixpkgs
+nix flake update --flake ./NixOS            # move nixpkgs to the latest commit, then commit flake.lock
 ```
 
 ## Common
