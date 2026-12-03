@@ -31,6 +31,15 @@
 	# Needed to build this config from flake.nix.
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+	# nh (yet another Nix CLI helper), e.g. `nh os switch` / `nh os boot`.
+	# Sets NH_FLAKE so nh defaults to this repo's flake.
+	# Don't enable programs.nh.clean: it conflicts with nix.gc.automatic above.
+	programs.nh =
+	{
+		enable = true;
+		flake = "${config.users.users.austinsbrown.home}/Projects/MyDotfiles/NixOS";
+	};
+
 	# Compressed swap in RAM.
 	zramSwap.enable = true;
 
@@ -116,9 +125,10 @@
 		impression
 		kitty
 		lshw
+		python3
 		obsidian
 		onlyoffice-desktopeditors
-		python3
+		opencode
 		resources
 		# spotify
 		starship
