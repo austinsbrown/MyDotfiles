@@ -28,6 +28,9 @@
 	};
 	nix.settings.auto-optimise-store = true;
 
+	# Needed to build this config from flake.nix.
+	nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
 	# Compressed swap in RAM.
 	zramSwap.enable = true;
 
