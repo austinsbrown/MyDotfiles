@@ -26,6 +26,7 @@
 		dates = "weekly";
 		options = "--delete-older-than 14d";
 	};
+	
 	nix.settings.auto-optimise-store = true;
 
 	# Needed to build this config from flake.nix.
@@ -130,7 +131,7 @@
 		onlyoffice-desktopeditors
 		opencode
 		resources
-		# spotify
+		spotify
 		starship
 		vim
 		vlc

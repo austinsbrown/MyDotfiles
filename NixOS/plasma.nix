@@ -14,6 +14,9 @@
 		konsave
 	];
 
+	# Don't install KMail/Kontact/Akonadi and the rest of KDE PIM.
+	programs.kde-pim.enable = false;
+
 	environment.plasma6.excludePackages = with pkgs.kdePackages;
 	[
 		discover
