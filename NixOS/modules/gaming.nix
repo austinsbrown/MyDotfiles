@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, username, ... }:
 
 {
 	# NTSYNC: faster Windows sync primitives for Wine/Proton (kernel 6.14+).
@@ -34,7 +34,7 @@
 	};
 
 	# GameMode only allows members of this group to raise process priority; without it, the renice fails.
-	users.users.austinsbrown.extraGroups = [ "gamemode" ];
+	users.users.${username}.extraGroups = [ "gamemode" ];
 
 	# Xbox wireless controller over Bluetooth (more reliable than the kernel xpad driver).
 	hardware.xpadneo.enable = true;

@@ -11,7 +11,9 @@
 		# The name matches networking.hostName, so `nixos-rebuild switch --flake .` picks it automatically.
 		nixosConfigurations.asb-nixos = nixpkgs.lib.nixosSystem
 		{
-			modules = [ ./configuration.nix ];
+			# Available as a module argument everywhere, e.g. `users.users.${username}`.
+			specialArgs = { username = "austinsbrown"; };
+			modules = [ ./hosts/asb-nixos ];
 		};
 	};
 }

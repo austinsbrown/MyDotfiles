@@ -52,13 +52,6 @@
 			enableOffloadCmd = true;
 		};
 
-		# Make sure to use the correct Bus ID values for your system! Find them with `lspci -D | grep -E "VGA|3D"`.
-		# lspci prints hexadecimal: convert each part to decimal, remove the padding (leading zeroes)
-		# and replace the dot with a colon. e.g. 0000:65:00.0 -> "PCI:101:0:0"
-
-		# Use intelBusId instead of amdgpuBusId on machines with an Intel iGPU.
-		# intelBusId = "PCI:0:2:0";
-		nvidiaBusId = "PCI:1:0:0";
-		amdgpuBusId = "PCI:101:0:0";
+		# nvidiaBusId and amdgpuBusId/intelBusId are hardware-specific and set in hosts/<host>/default.nix.
 	};
 }

@@ -12,14 +12,17 @@ My personal Linux configs, grouped by the environment they're for.
 
 ## NixOS
 
-`flake.nix` is the entry point. It pins nixpkgs (the exact commit is recorded in `flake.lock`) and builds `configuration.nix`, which imports one module per concern:
+`flake.nix` is the entry point. It pins nixpkgs (the exact commit is recorded in `flake.lock`), passes `username` to every module, and builds `hosts/asb-nixos/default.nix`. That host file picks the modules and holds everything specific to the machine: hostname, desktop choice, Nvidia PRIME bus IDs and `stateVersion`.
 
-- `gnome.nix`: GNOME without the core app suite, plus shell extensions
-- `plasma.nix`: Plasma 6 and konsave
-- `nvidia-hybrid.nix`: Nvidia driver with PRIME offload. Check the bus IDs for your hardware.
-- `gaming.nix`: Steam with a gamescope session, gamemode and MangoHud
+- `modules/core/`: boot, Nix settings (gc, flakes, nh), locale, PipeWire audio, and services like NetworkManager, printing, Bluetooth and Flatpak
+- `modules/desktop/`: Plasma 6 and GNOME. Set `my.desktop = "plasma";` or `"gnome"` in the host file; only the selected one is enabled.
+- `modules/hardware/nvidia-prime.nix`: Nvidia driver with PRIME offload. The bus IDs are set in the host file; check them for your hardware.
+- `modules/gaming.nix`: Steam with a gamescope session, gamemode and MangoHud
+- `modules/packages.nix`: system packages and fonts
+- `modules/virtualisation.nix`: Podman
+- `users/austinsbrown.nix`: the user account and fish shell
 
-`hardware-configuration.nix` is specific to my machine. On a different machine, replace it with the one NixOS generated in `/etc/nixos/`. Flakes only see files tracked by git, so `git add` any new files before rebuilding.
+`hosts/asb-nixos/hardware-configuration.nix` is specific to my machine. On a different machine, replace it with the one NixOS generated in `/etc/nixos/`. Flakes only see files tracked by git, so `git add` any new files before rebuilding.
 
 The first time, flakes aren't enabled yet, so turn them on for these two commands:
 

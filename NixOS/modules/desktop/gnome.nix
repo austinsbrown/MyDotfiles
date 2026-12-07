@@ -1,5 +1,6 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
+lib.mkIf (config.my.desktop == "gnome")
 {
 	# Enable display manager.
 	services.displayManager.gdm.enable = true;
