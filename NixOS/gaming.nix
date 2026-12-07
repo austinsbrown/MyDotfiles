@@ -39,6 +39,12 @@
 	# GameMode only allows members of this group to raise process priority; without it, the renice fails.
 	users.users.austinsbrown.extraGroups = [ "gamemode" ];
 
+	# Xbox wireless controller over Bluetooth (more reliable than the kernel xpad driver).
+	hardware.xpadneo.enable = true;
+
+	# Extra udev rules for common controllers (supplements Steam's rules).
+	hardware.steam-hardware.enable = true;
+
 	programs.gamescope =
 	{
 		enable = true;
