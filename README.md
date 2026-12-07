@@ -18,7 +18,6 @@ My personal Linux configs, grouped by the environment they're for.
 - `plasma.nix`: Plasma 6 and konsave
 - `nvidia-hybrid.nix`: Nvidia driver with PRIME offload. Check the bus IDs for your hardware.
 - `gaming.nix`: Steam with a gamescope session, gamemode and MangoHud
-- `flatpak.nix`: declarative Flatpak management (disabled by default)
 
 `hardware-configuration.nix` is specific to my machine. On a different machine, replace it with the one NixOS generated in `/etc/nixos/`. Flakes only see files tracked by git, so `git add` any new files before rebuilding.
 

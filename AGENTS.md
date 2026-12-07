@@ -6,7 +6,7 @@
 
 ## NixOS (`NixOS/`)
 - Entry point: `flake.nix` defines `nixosConfigurations.asb-nixos` (`x86_64-linux`, nixpkgs `nixos-26.11`) and imports `configuration.nix`.
-- `configuration.nix` composes modules: `hardware-configuration.nix`, `nvidia-hybrid.nix`, `plasma.nix`, `gaming.nix`. Only import one of `gnome.nix` or `plasma.nix` (each enables its own display manager). `flatpak.nix` exists but is not imported; flatpaks are enabled directly in `configuration.nix`.
+- `configuration.nix` composes modules: `hardware-configuration.nix`, `nvidia-hybrid.nix`, `plasma.nix`, `gaming.nix`. Only import one of `gnome.nix` or `plasma.nix` (each enables its own display manager). Flatpak is enabled directly in `configuration.nix`.
 - `hardware-configuration.nix` is machine-specific; on another machine replace with `/etc/nixos/hardware-configuration.nix`.
 - Flakes only see git-tracked files: `git add` any new Nix files before rebuilding.
 - Commands (from README; run from repo root unless noted):
@@ -14,7 +14,7 @@
   - First-time switch: `sudo env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild switch --flake ./NixOS#asb-nixos`
   - Rebuild: `sudo nixos-rebuild switch --flake ./NixOS`
   - Update nixpkgs pin: `nix flake update --flake ./NixOS` then commit `flake.lock`
-- Gotchas: `nvidia-hybrid.nix` contains unresolved merge-conflict markers; resolve before using it. Nvidia PRIME bus IDs are hardware-specific (`lspci -D | grep -E "VGA|3D"`, hex->decimal). `system.stateVersion` is intentionally pinned.
+- Gotchas: Nvidia PRIME bus IDs are hardware-specific (`lspci -D | grep -E "VGA|3D"`, hex->decimal). `system.stateVersion` is intentionally pinned.
 
 ## Common (`Common/`)
 - `fish/config.fish` -> `~/.config/fish/`; defines starship init and aliases (`ls/eza`, `ll`, `lt`, git shortcuts).

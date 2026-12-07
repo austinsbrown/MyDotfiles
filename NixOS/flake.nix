@@ -11,7 +11,6 @@
 		# The name matches networking.hostName, so `nixos-rebuild switch --flake .` picks it automatically.
 		nixosConfigurations.asb-nixos = nixpkgs.lib.nixosSystem
 		{
-			system = "x86_64-linux";
 			modules = [ ./configuration.nix ];
 		};
 	};

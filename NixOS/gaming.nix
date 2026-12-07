@@ -1,9 +1,6 @@
 { config, pkgs, ... }:
 
 {
-	# Zen kernel for lower desktop/input latency. The Nvidia driver follows config.boot.kernelPackages.
-	boot.kernelPackages = pkgs.linuxPackages_zen;
-
 	# NTSYNC: faster Windows sync primitives for Wine/Proton (kernel 6.14+).
 	boot.kernelModules = [ "ntsync" ];
 
@@ -41,9 +38,6 @@
 
 	# Xbox wireless controller over Bluetooth (more reliable than the kernel xpad driver).
 	hardware.xpadneo.enable = true;
-
-	# Extra udev rules for common controllers (supplements Steam's rules).
-	hardware.steam-hardware.enable = true;
 
 	programs.gamescope =
 	{
