@@ -69,6 +69,9 @@
 		# Winetricks for Proton: installs Windows components (e.g. Visual C++ runtimes, .NET) into a single game's prefix.
 		protontricks.enable = true;
 
+		# Lets Steam Input send keyboard/mouse events under Wayland (e.g. controller-as-mouse, desktop layouts).
+		extest.enable = true;
+
 		# Opens the ports Steam Remote Play uses, so you can stream games to or from other devices on your network.
 		remotePlay.openFirewall = true;
 

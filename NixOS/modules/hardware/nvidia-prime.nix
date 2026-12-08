@@ -14,11 +14,10 @@
 		# Modesetting is required.
 		modesetting.enable = true;
 
-		# Nvidia power management. Experimental, and can cause sleep/suspend to fail.
-		# Enable this if you have graphical corruption issues or application crashes after waking
-		# up from sleep. This fixes it by saving the entire VRAM memory to /tmp/ instead
-		# of just the bare essentials.
-		powerManagement.enable = false;
+		# Nvidia power management. Saves the entire VRAM contents on suspend instead of just the
+		# bare essentials, which prevents graphical corruption and app crashes after waking up.
+		# If sleep/suspend starts failing, set this back to false.
+		powerManagement.enable = true;
 
 		# Fine-grained power management. Turns off GPU when not in use.
 		# Experimental and only works on modern Nvidia GPUs (Turing or newer).
