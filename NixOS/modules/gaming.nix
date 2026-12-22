@@ -60,7 +60,7 @@
 
 		# Adds a "Steam (gamescope)" session to the login screen that boots straight into
 		# Big Picture mode inside gamescope, like a Steam Deck.
-		gamescopeSession.enable = true;
+		gamescopeSession.enable = false;
 
 		# Extra Proton builds that show up in a game's Properties > Compatibility menu.
 		# Proton-GE carries game fixes and media codecs that Valve's Proton doesn't, and updates with the system.
